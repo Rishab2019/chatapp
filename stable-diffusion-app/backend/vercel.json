@@ -1,7 +1,24 @@
 {
     "version": 2,
     "builds": [
-      { "src": "generateImage.js", "use": "@vercel/node" }
+      {
+        "src": "generateImage.js",
+        "use": "@vercel/node"
+      },
+      {
+        "src": "generateImage.py",
+        "use": "@vercel/python"
+      }
+    ],
+    "routes": [
+      {
+        "src": "/generate-node",
+        "dest": "generateImage.js"
+      },
+      {
+        "src": "/generate-python",
+        "dest": "generateImage.py"
+      }
     ]
   }
   
