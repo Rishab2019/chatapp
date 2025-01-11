@@ -16,7 +16,7 @@
         "dest": "generateImage.js"
       },
       {
-        "src": "/generate-python",
+        "src": "/api/generate-image",
         "dest": "generateImage.py"
       }
     ]
