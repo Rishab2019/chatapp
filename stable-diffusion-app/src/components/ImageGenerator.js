@@ -12,6 +12,11 @@ const ImageGenerator = () => {
     setError(null);
     setImage(null);
 
+
+    const axiosInstance = axios.create({
+      timeout: 60000  // 60 seconds timeout
+    });
+    
     try {
       const response = await axios.post(
         "https://chatimage1.vercel.app/api/generate-image",
