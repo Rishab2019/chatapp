@@ -22,7 +22,6 @@ const ImageGenerator = () => {
         "https://chatimage1.vercel.app/api/generate-image",
         { prompt }
       );
-
       // Use the base64 string directly as the image source
       setImage(response.data.image);
       console.log("response",response.data.image)
