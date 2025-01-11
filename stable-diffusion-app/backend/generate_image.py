@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 # Load the pre-trained model from Hugging Face
 pipe = DiffusionPipeline.from_pretrained("stabilityai/stable-diffusion-3.5-large", torch_dtype=torch.float32)
-pipe.to("cuda")
+pipe.to("cpu")
 
 @app.route('/api/generate-image', methods=['POST'])
 def generate_image():
