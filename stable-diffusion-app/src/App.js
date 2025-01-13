@@ -14,9 +14,11 @@ const App = () => {
                     <Route path="/" element={<ImageGenerator />} />
                     <Route path="/version" element={<AppVersion />} />
                 </Routes>
+                {/* Place Analytics here */}
                 <Analytics />
             </div>
         </Router>
+    
     );
 };
 
