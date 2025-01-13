@@ -12,9 +12,11 @@ const ImageGenerator = () => {
     setError(null);
     setImage(null);
 
+
+    
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/generate-image",
+        "chatimage1.vercel.app/api/generate-image",
         { prompt }
       );
 

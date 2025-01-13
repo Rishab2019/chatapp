@@ -1,7 +1,21 @@
 {
     "version": 2,
     "builds": [
-      { "src": "generateImage.js", "use": "@vercel/node" }
+      {
+        "src": "server.js",
+        "use": "@vercel/node",
+        "config": {
+          "maxDuration": 60 
+        }
+      }
+    ],
+    "routes": [
+      {
+        "src": "/api/generate-image",
+        "dest": "/server.js"
+      }
     ]
   }
+
+  
   

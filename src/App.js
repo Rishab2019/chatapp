@@ -2,7 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import ImageGenerator from "./components/ImageGenerator";
 import AppVersion from "./components/AppVersion";
-
+import { Analytics } from "@vercel/analytics/react"
 const App = () => {
     return (
         <Router>
@@ -14,6 +14,7 @@ const App = () => {
                     <Route path="/" element={<ImageGenerator />} />
                     <Route path="/version" element={<AppVersion />} />
                 </Routes>
+                <Analytics />
             </div>
         </Router>
     );
