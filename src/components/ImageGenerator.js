@@ -16,7 +16,7 @@ const ImageGenerator = () => {
     
     try {
       const response = await axios.post(
-        "chatimage1.vercel.app/api/generate-image",
+        "https://chatimage1.vercel.app/api/generate-image",
         { prompt }
       );
 
@@ -33,7 +33,13 @@ const ImageGenerator = () => {
 
   return (
     <div style={{ textAlign: "center", padding: "20px" }}>
-      <h1>AI Image Generator</h1>
+      <h1>Generate AI Images with Stable Diffusion</h1>
+<p>
+  Welcome to the best <strong>AI Image Generator</strong>. Enter your text
+  prompts and let our <em>Stable Diffusion</em> model create stunning visuals
+  for you.
+</p>
+
       <div style={{ marginBottom: "20px" }}>
         <input
           type="text"
