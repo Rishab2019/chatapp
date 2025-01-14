@@ -16,7 +16,7 @@ const App = () => {
           name="keywords"
           content="AI image generator, Stable Diffusion, AI art, text-to-image, free AI tools, image creation"
         />
-        <meta name="author" content="Your Name or Company" />
+        <meta name="author" content="AI Generator" />
         <meta name="robots" content="index, follow" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Helmet>
