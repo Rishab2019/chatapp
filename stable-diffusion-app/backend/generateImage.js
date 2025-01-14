@@ -4,20 +4,24 @@ const axios = require('axios');
 const apiKey = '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';
 
 // The model you want to use
-const model = 'stabilityai/stable-diffusion-3.5-large';
+const model = 'https://api.stability.ai/v2beta/stable-image/generate/sd3';
 
 // Function to generate an image
 const generateImage = async (prompt) => {
   try {
     const response = await axios.post(
       `https://api-inference.huggingface.co/models/${model}`,
-      { inputs: prompt },
+      { inputs: prompt,
+        validateStatus: undefined,
+       },
       {
         headers: {
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
+          Accept: "image/*" 
         },
         responseType: 'arraybuffer', // Receive binary data
+        validateStatus: undefined,
 
       }
     );
