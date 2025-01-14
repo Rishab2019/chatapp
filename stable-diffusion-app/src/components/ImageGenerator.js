@@ -16,7 +16,7 @@ const ImageGenerator = () => {
     
     try {
       const response = await axios.post(
-        "/api/generate-image",
+        "http://localhost:5000/api/generate-image",
         { prompt }
       );
 
