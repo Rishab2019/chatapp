@@ -4,13 +4,13 @@ const axios = require('axios');
 const apiKey = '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';
 
 // The model you want to use
-const model = 'https://api.stability.ai/v2beta/stable-image/generate/sd3';
+const model = 'sd3';
 
 // Function to generate an image
 const generateImage = async (prompt) => {
   try {
     const response = await axios.post(
-      `https://api-inference.huggingface.co/models/${model}`,
+      `https://api.stability.ai/v2beta/stable-image/generate/${model}`,
       { inputs: prompt,
         validateStatus: undefined,
        },
