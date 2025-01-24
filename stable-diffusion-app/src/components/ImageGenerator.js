@@ -8,24 +8,31 @@ const ImageGenerator = () => {
   const [error, setError] = useState(null);
 
   const generateImage = async () => {
+    if (!prompt.trim()) {
+      setError("Prompt cannot be empty or just spaces.");
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setImage(null);
 
-
-    
     try {
       const response = await axios.post(
         "https://chatimage1.vercel.app/api/generate-image",
         { prompt }
       );
 
-      // Use the base64 string directly as the image source
-      setImage(response.data.image);
-      console.log("response",response.data.image)
+      if (response.data && response.data.image) {
+        setImage(response.data.image);
+      } else {
+        throw new Error("Invalid response from the server.");
+      }
     } catch (err) {
-      console.error("Error generating image:", err.message);
-      setError("Failed to generate the image. Please try again.");
+      console.error("Error generating image:", err);
+      setError(
+        err.response?.data?.error || "Failed to generate the image. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -34,11 +41,11 @@ const ImageGenerator = () => {
   return (
     <div style={{ textAlign: "center", padding: "20px" }}>
       <h1>Generate AI Images with Stable Diffusion</h1>
-<p>
-  Welcome to the best <strong>AI Image Generator</strong>. Enter your text
-  prompts and let our <em>Stable Diffusion</em> model create stunning visuals
-  for you.
-</p>
+      <p>
+        Welcome to the best <strong>AI Image Generator</strong>. Enter your text
+        prompts and let our <em>Stable Diffusion</em> model create stunning visuals
+        for you.
+      </p>
 
       <div style={{ marginBottom: "20px" }}>
         <input
@@ -46,6 +53,8 @@ const ImageGenerator = () => {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Enter prompt"
+          aria-label="Enter image generation prompt"
+          disabled={loading}
           style={{
             padding: "10px",
             width: "300px",
@@ -70,7 +79,7 @@ const ImageGenerator = () => {
         </button>
       </div>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "red", margin: "10px 0" }}>{error}</p>}
 
       {image && (
         <div style={{ marginTop: "20px" }}>
