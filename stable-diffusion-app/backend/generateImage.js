@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 // Replace with your Hugging Face API Key
-const apiKey = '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';
+const apiKey = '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';
 
 // Function to generate an image
 const generateImage = async (prompt) => {
