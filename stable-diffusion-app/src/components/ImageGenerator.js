@@ -19,7 +19,7 @@ const ImageGenerator = () => {
 
     try {
       const response = await axios.post(
-        "/api/generate-image",
+        "https://chatimage1.vercel.app/api/api/generate-image",
         { prompt }
       );
 
