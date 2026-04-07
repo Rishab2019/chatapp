@@ -2,7 +2,7 @@ const fetch = require("node-fetch");
 
 async function generateImage(prompt) {
   const response = await fetch(
-    "https://router.huggingface.co/models/runwayml/stable-diffusion-v1-5",
+    "https://router.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
     {
       method: "POST",
       headers: {
