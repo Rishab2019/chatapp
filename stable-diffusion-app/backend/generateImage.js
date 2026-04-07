@@ -7,7 +7,7 @@ const apiKey = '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';
 const generateImage = async (prompt) => {
   try {
     const response = await axios.post(
-      "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-3.5-large",
+      "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
       { inputs: prompt }, // JSON body equivalent to body: JSON.stringify({ inputs: prompt })
       {
         headers: {
