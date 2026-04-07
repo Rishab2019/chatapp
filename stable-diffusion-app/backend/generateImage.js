@@ -1,4 +1,6 @@
-export default async function generateImage(prompt) {
+const fetch = require("node-fetch");
+
+async function generateImage(prompt) {
   const response = await fetch(
     "https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5",
     {
@@ -13,7 +15,7 @@ export default async function generateImage(prompt) {
 
   const contentType = response.headers.get("content-type");
 
-  if (contentType.includes("application/json")) {
+  if (contentType && contentType.includes("application/json")) {
     const err = await response.text();
     throw new Error(err);
   }
@@ -21,3 +23,6 @@ export default async function generateImage(prompt) {
   const buffer = await response.arrayBuffer();
   return Buffer.from(buffer).toString("base64");
 }
+
+// ✅ THIS LINE FIXES EVERYTHING
+module.exports = generateImage;
