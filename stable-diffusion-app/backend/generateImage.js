@@ -1,31 +1,32 @@
-const axios = require('axios');
+import axios from "axios";
 
-// Replace with your Hugging Face API Key
-const apiKey = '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';
-
-// Function to generate an image
-const generateImage = async (prompt) => {
+export default async function generateImage(prompt) {
   try {
-    const response = await axios.post(
-      "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
-      { inputs: prompt }, // JSON body equivalent to body: JSON.stringify({ inputs: prompt })
-      {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json", // Ensures proper JSON encoding
-        },
-        responseType: 'arraybuffer', // Axios's equivalent of 'blob' for binary data
-      }
-    );
+    const response = await axios({
+      url: "https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5",
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.HF_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      data: { inputs: prompt },
+      responseType: "arraybuffer",
+      validateStatus: () => true, // 🔥 important
+    });
 
-    // Convert binary response to a Buffer (Node.js alternative to Blob)
-    const base64Image = Buffer.from(response.data, "binary").toString("base64");
-    return `${base64Image}`;
+    // 🔍 Check if HF returned error JSON instead of image
+    const contentType = response.headers["content-type"];
+
+    if (contentType.includes("application/json")) {
+      const errorText = Buffer.from(response.data).toString("utf-8");
+      throw new Error(errorText);
+    }
+
+    // ✅ Convert to base64
+    return Buffer.from(response.data).toString("base64");
+
   } catch (error) {
-    console.error('Error generating image:', error.message);
-    throw error; // Re-throw error for the caller to handle
+    console.error("FINAL HF ERROR:", error.message);
+    throw error;
   }
-};
-
-// Export the function
-module.exports = generateImage;
+}
