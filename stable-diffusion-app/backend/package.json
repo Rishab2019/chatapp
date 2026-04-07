@@ -16,6 +16,8 @@
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
     "form-data": "^4.0.1",
-    "vercel": "^39.2.6"
+    "vercel": "^39.2.6",
+    "node-fetch": "^2.6.7"
+
   }
 }
