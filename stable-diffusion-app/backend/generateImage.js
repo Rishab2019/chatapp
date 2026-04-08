@@ -2,7 +2,7 @@ const fetch = require("node-fetch");
 
 async function generateImage(prompt) {
   const response = await fetch(
-    "https://router.huggingface.co/fal-ai/fal-ai/stable-diffusion-v35-large?_subdomain=queue",
+    "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-3-medium-diffusers",
     {
       method: "POST",
       headers: {
